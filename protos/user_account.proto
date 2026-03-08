@@ -1,0 +1,75 @@
+// =============================================================================
+// Service 2: User Account Service
+// =============================================================================
+// Demonstrates:
+//   - Unary RPC         (GetUser, CreateUser)
+//   - Client identity    via mTLS certificate subject
+//   - Timestamp usage    from google.protobuf well-known types
+//
+// This service shows how mTLS client certificates can be used
+// for both transport-layer auth AND application-layer identity.
+// =============================================================================
+
+syntax = "proto3";
+
+option csharp_namespace = "GrpcServices.UserAccount";
+
+package user_account;
+
+import "google/protobuf/timestamp.proto";
+
+service UserAccount {
+
+  // Get user profile by ID
+  rpc GetUser (GetUserRequest) returns (UserResponse);
+
+  // Create a new user - the caller's mTLS certificate CN is recorded
+  rpc CreateUser (CreateUserRequest) returns (UserResponse);
+
+  // Get the caller's own identity as seen by the server
+  // This demonstrates mTLS certificate inspection
+  rpc WhoAmI (WhoAmIRequest) returns (CallerIdentityResponse);
+}
+
+// ---- Request Messages ----
+
+message GetUserRequest {
+  string id = 1;
+}
+
+message CreateUserRequest {
+  string username = 1;
+  string email = 2;
+  UserRole role = 3;
+}
+
+// Empty request - identity comes from the mTLS certificate
+message WhoAmIRequest {}
+
+// ---- Response Messages ----
+
+message UserResponse {
+  string id = 1;
+  string username = 2;
+  string email = 3;
+  UserRole role = 4;
+  google.protobuf.Timestamp created_at = 5;
+  string created_by_certificate = 6;  // The CN from the client certificate
+}
+
+// Shows what the server knows about the caller from their certificate
+message CallerIdentityResponse {
+  string certificate_subject = 1;     // Full subject: CN=grpc-client, OU=...
+  string common_name = 2;             // Just the CN: grpc-client
+  string certificate_thumbprint = 3;  // SHA256 fingerprint
+  bool is_authenticated = 4;
+}
+
+// ---- Enums ----
+
+enum UserRole {
+  USER_ROLE_UNSPECIFIED = 0;
+  USER_ROLE_ADMIN = 1;
+  USER_ROLE_MEMBER = 2;
+  USER_ROLE_VIEWER = 3;
+}

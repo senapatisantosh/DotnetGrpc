@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{6D0E2B10-012C-4CA7-80FD-F1F62C0B2721}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GrpcServer", "src\GrpcServer\GrpcServer.csproj", "{0E457658-3C19-4A80-9903-9D40243AD68E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GrpcClient", "src\GrpcClient\GrpcClient.csproj", "{68BA19A1-0D6E-4CD3-A4E8-17C582F3AF89}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0E457658-3C19-4A80-9903-9D40243AD68E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E457658-3C19-4A80-9903-9D40243AD68E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E457658-3C19-4A80-9903-9D40243AD68E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E457658-3C19-4A80-9903-9D40243AD68E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{68BA19A1-0D6E-4CD3-A4E8-17C582F3AF89}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{68BA19A1-0D6E-4CD3-A4E8-17C582F3AF89}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{68BA19A1-0D6E-4CD3-A4E8-17C582F3AF89}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{68BA19A1-0D6E-4CD3-A4E8-17C582F3AF89}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{0E457658-3C19-4A80-9903-9D40243AD68E} = {6D0E2B10-012C-4CA7-80FD-F1F62C0B2721}
+		{68BA19A1-0D6E-4CD3-A4E8-17C582F3AF89} = {6D0E2B10-012C-4CA7-80FD-F1F62C0B2721}
+	EndGlobalSection
+EndGlobal

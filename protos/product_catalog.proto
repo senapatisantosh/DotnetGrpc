@@ -1,0 +1,75 @@
+// =============================================================================
+// Service 1: Product Catalog Service
+// =============================================================================
+// Demonstrates:
+//   - Unary RPC        (GetProduct)       - Simple request/response
+//   - Server Streaming (ListProducts)     - Server sends multiple responses
+//
+// Proto3 syntax is the current standard (proto2 is legacy).
+// =============================================================================
+
+syntax = "proto3";
+
+option csharp_namespace = "GrpcServices.ProductCatalog";
+
+package product_catalog;
+
+// The ProductCatalog service definition.
+// Each rpc defines a remote procedure that clients can call.
+service ProductCatalog {
+
+  // Unary RPC: Client sends one request, gets one response.
+  // This is the most common gRPC pattern (like a REST GET).
+  rpc GetProduct (GetProductRequest) returns (ProductResponse);
+
+  // Unary RPC: Create a new product.
+  rpc CreateProduct (CreateProductRequest) returns (ProductResponse);
+
+  // Server Streaming RPC: Client sends one request, gets a stream of responses.
+  // Useful for: search results, real-time feeds, large data sets.
+  // The server keeps sending until it's done, then closes the stream.
+  rpc ListProducts (ListProductsRequest) returns (stream ProductResponse);
+}
+
+// ---- Request Messages ----
+
+message GetProductRequest {
+  // Each field has: type, name, and a unique field number.
+  // Field numbers are used in the binary wire format (not names).
+  // NEVER reuse field numbers - it breaks backward compatibility.
+  string id = 1;
+}
+
+message CreateProductRequest {
+  string name = 1;
+  string description = 2;
+  double price = 3;
+  ProductCategory category = 4;
+}
+
+message ListProductsRequest {
+  // Optional filter by category
+  ProductCategory category = 1;
+  int32 page_size = 2;
+}
+
+// ---- Response Messages ----
+
+message ProductResponse {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  double price = 4;
+  ProductCategory category = 5;
+  string created_by = 6;  // Populated from mTLS client certificate CN
+}
+
+// ---- Enums ----
+
+// Enums must have a zero-value first entry (proto3 default).
+enum ProductCategory {
+  PRODUCT_CATEGORY_UNSPECIFIED = 0;
+  PRODUCT_CATEGORY_ELECTRONICS = 1;
+  PRODUCT_CATEGORY_BOOKS = 2;
+  PRODUCT_CATEGORY_CLOTHING = 3;
+}

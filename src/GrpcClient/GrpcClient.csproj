@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Reference shared proto files from the protos/ directory -->
+    <!-- GrpcServices="Client" generates only the client-side stubs -->
+    <Protobuf Include="../../protos/product_catalog.proto" GrpcServices="Client" Link="Protos/product_catalog.proto" />
+    <Protobuf Include="../../protos/user_account.proto" GrpcServices="Client" Link="Protos/user_account.proto" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" Version="3.25.1" />
+    <PackageReference Include="Grpc.Net.Client" Version="2.59.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.59.0" PrivateAssets="All" />
+  </ItemGroup>
+
+</Project>
